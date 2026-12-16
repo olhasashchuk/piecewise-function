@@ -140,7 +140,19 @@ Run the application:
 ./build/calculator
 ```
 
-## Unit Testing
+## Testing
+
+### Manual Testing
+
+Manual testing is performed to verify application
+functionality and user interaction according to the SRS.
+
+### Testing Documentation
+
+- [Manual Test Cases](docs/testing/manual-test-cases.md)
+- [Testing Results](docs/testing/test-results.md)
+
+### Unit Testing
 
 The project uses Google Test for unit testing and CMake for test build configuration.
 
