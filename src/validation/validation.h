@@ -12,3 +12,13 @@ bool isValidStep(double h);
 
 bool isValidN(int n);
 
+void validateInput();
+
+void validateNumber(double value);
+
+void validateRange(double a, double b);
+
+void validateStep(double h);
+
+void validateN(int n);
+
