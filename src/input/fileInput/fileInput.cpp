@@ -3,6 +3,7 @@
 
 #include "fileInput.h"
 #include "../../interface/colors.h"
+#include "../../validation/validation.h"
 
 using namespace std;
 
@@ -22,17 +23,17 @@ bool readFromFile(double &a, double &b, double &h, int &n) {
   }
 
   // Check the allowed parameter values.
-  if (b < a) {
+  if (!isValidRange(a, b)) {
     cout << RED << "Error: b must be greater than or equal to a.\n" << RESET;
     return false;
   }
 
-  if (h <= 0) {
+  if (!isValidStep(h)) {
     cout << RED << "Error: h must be greater than 0.\n" << RESET;
     return false;
   }
 
-  if (n < 3) {
+  if (!isValidN(n)) {
     cout << RED << "Error: n must be greater than or equal to 3.\n" << RESET;
     return false;
   }

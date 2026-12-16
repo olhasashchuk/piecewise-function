@@ -15,4 +15,5 @@ clang++ -std=c++17 -Wall -Wextra -pedantic \
     src/input/fileInput/fileInput.cpp \
     src/runProgram/runProgram.cpp \
     src/calculator/calculator.cpp \
+    src/validation/validation.cpp \
     -o build/calculator
