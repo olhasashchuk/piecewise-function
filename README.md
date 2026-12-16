@@ -1,6 +1,6 @@
 # Piecewise Function Calculator
 
-A C++ console application that calculates a piecewise function for values of x from a to b with a step h, using Formula.
+A C++ console application that calculates a piecewise function for values of x from a to b with a step h.
 
 ## Author
 
@@ -25,9 +25,9 @@ The calculation starts with `x = a`. After each calculation, x is increased by h
 
 | Parameter | Description | Requirement |
 | --- | --- | --- |
-| a | Starting value of x | Must be a number |
-| b | Final value of x | Must be a number; b >= a |
-| h | Step size | Must be a number; h > 0 |
+| a | Starting value of x | Must be a finite number |
+| b | Final value of x | Must be a finite number; b >= a |
+| h | Step size | Must be a finite number; h > 0 |
 | n | Parameter that defines the loop limits | Must be an integer; n >= 3 |
 
 The requirement `n >= 3` follows the implementation in laboratory work 2.
@@ -80,9 +80,11 @@ After successful validation, the program calculates, displays and saves the resu
 
 The program reads parameters from `data.txt` in the following order:
 
-    a b h n
+```text
+a b h n
+```
 
-Values must be separated by spaces or line breaks.
+Values must be separated by spaces or line breaks. Additional data is not allowed.
 
 If the file cannot be opened, the data cannot be read, or the parameters are invalid, the program displays an error message and returns to the main menu.
 
@@ -91,6 +93,18 @@ After loading valid parameters, the program displays them and asks for confirmat
 - `y` or `Y` starts the calculation.
 - `n` or `N` switches to manual input.
 - Any other answer displays an error and repeats the question.
+
+## Input Validation and Exception Handling
+
+Input validation is implemented in a separate module with reusable functions for manual and file input.
+
+The application uses `try`, `throw` and `catch` to handle:
+
+- Invalid input format.
+- Invalid parameter values.
+- File opening, reading and writing errors.
+
+Invalid manual input allows the user to enter the value again. File errors display an error message and return the user to the main menu.
 
 ## Calculation Results
 
@@ -112,20 +126,66 @@ The About the program option displays:
 
 After displaying this information, the program returns to the main menu.
 
-## Modelling and Interface Design
+## Build and Run
 
-The project includes:
+A C++17 compatible compiler is required.
 
-- A Use Case Diagram showing interactions between the user and the application.
-- An Activity Diagram showing input validation and the calculation algorithm.
+Build the application:
+
+```bash
+bash build.sh
+```
+
+Run the application:
+
+```bash
+./build/calculator
+```
+
+## Unit Testing
+
+The project uses Google Test for unit testing and CMake for test build configuration.
+
+### Requirements
+
+- C++17 compatible compiler
+- CMake 3.24 or higher
+- Internet connection for the initial Google Test download
+
+Google Test is downloaded automatically by CMake.
+
+### Run Tests
+
+```bash
+bash test.sh
+```
+
+The script configures the testing environment, builds and runs the unit tests.
+
+Unit tests are located in the `tests` directory.
+
+## Documentation
+
+The project documentation includes:
+
+- Software Requirements Specification (SRS).
+- Use Case Diagram.
+- Activity Diagram.
 - Console interface wireframes.
-- A flowchart showing transitions between screens.
-- Use case scenarios describing application behaviour.
+- Screen navigation flowchart.
+- Use case scenarios.
 
 The UML diagrams were created using Visual Paradigm. The wireframes were created using Figma.
 
+[Software Requirements Specification](docs/srs-report.md)
+
 ## Technologies and Tools
 
-- C++
+- C++17
+- Google Test
+- CMake
+- Bash
+- Visual Studio Code
 - Visual Paradigm
 - Figma
+- Git and GitHub

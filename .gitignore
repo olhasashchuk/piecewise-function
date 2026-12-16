@@ -3,6 +3,7 @@ result.txt
 
 # Compiled program
 build/
+build-tests/
 main
 main.DSYM
 *.exe
