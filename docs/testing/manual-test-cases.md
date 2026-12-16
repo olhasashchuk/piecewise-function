@@ -76,10 +76,11 @@ requirements defined in the Software Requirements Specification (SRS).
 | Metric | Result |
 | --- | ---: |
 | Total test cases | 25 |
-| Passed | 25 |
+| Passed | 0 |
 | Failed | 0 |
+| Passed | 25 |
 
 ## 5. Conclusion
 
-Manual testing results were documented and all test cases
-were executed.
+Manual testing results will be documented after all test cases
+have been executed.
