@@ -30,8 +30,6 @@ The calculation starts with `x = a`. After each calculation, x is increased by h
 | h | Step size | Must be a finite number; h > 0 |
 | n | Parameter that defines the loop limits | Must be an integer; n >= 3 |
 
-The requirement `n >= 3` follows the implementation in laboratory work 2.
-
 The values of a, b and h may contain decimals. Use a dot as the decimal separator.
 
 ## Functional Requirements

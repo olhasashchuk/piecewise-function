@@ -24,7 +24,9 @@ enable_testing()
 add_executable(
     unit_tests
     tests/calculator_tests.cpp
+    tests/validation_tests.cpp
     src/calculator/calculator.cpp
+    src/validation/validation.cpp
 )
 
 # Link Google Test.
